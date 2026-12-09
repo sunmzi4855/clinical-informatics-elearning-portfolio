@@ -1,2 +1,15 @@
-# clinical-informatics-elearning-portfolio
-Clinical Informatics, EMR Instructional Design, Epic and Oracle Health workflow simulations, EHR application build, healthcare AI and interoperability projects.  Copy description
+# Sunmy Joseph | Healthcare Technology & Learning Portfolio
+
+Clinical Informatics | Instructional Design | EHR Application Build & Training
+
+[Portfolio website (requires Pages activation)](https://sunmzi4855.github.io/clinical-informatics-elearning-portfolio/)
+
+## Projects
+- [Ambulatory EHR Learning Academy](STORYBOARD.md) — Six interactive ambulatory workflow scenarios covering chart navigation, rooming, documentation, orders, results and inbox.
+- [Laboratory Workflow Simulator](projects/laboratory-workflow-simulator/README.md) — Specimen collection, accessioning, rejection, processing and result communication.
+- [Revenue Cycle Competency Academy](projects/revenue-cycle-competency-academy/README.md) — Scenario-based education for patient access, financial clearance, coding and revenue integrity.
+- [New Employee Onboarding Academy](projects/new-employee-onboarding-academy/README.md) — Rise-inspired lessons, branching practice, competency assessment and illustrative learning analytics.
+- [Inpatient Orders Build & Training Academy](projects/epic-inpatient-orders-academy/README.md) — Epic-inspired order-set configuration, role checks, safety holds, UAT and competency assessment.
+
+## Free hosting
+Open Settings → Pages → Build and deployment → Source → GitHub Actions. Run the Deploy portfolio to GitHub Pages workflow if needed. Alternatively choose Deploy from a branch, main, /(root), Save. The root index is the homepage. Do not use both deployment methods simultaneously. Open index.html locally for offline use. Add future projects to the homepage cards and README. Independent simulations; no patient data or vendor affiliation.
