@@ -1,0 +1,2 @@
+# Facilitator guide
+35 minutes: 5 orientation, 10 build, 10 workflow practice, 10 competency and debrief. Explain synthetic scope. Have learners create a valid set, then trigger each blocking condition and explain remediation. Review failed items and repeat assessment. Escalate clinical policy questions to authorized SMEs. Evaluate reaction, learning and observed transfer; do not interpret this prototype as clinical credentialing.
