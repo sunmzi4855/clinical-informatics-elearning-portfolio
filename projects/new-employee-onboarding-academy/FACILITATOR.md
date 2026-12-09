@@ -1,0 +1,4 @@
+# Facilitator guide
+Audience: new hires. Duration: 30 minutes (5 orientation, 12 lessons, 5 branching practice, 8 assessment/debrief).
+Before: confirm policies, reporting channels, accommodations and SME sign-off. During: invite discussion of realistic examples without personal data. After: review incorrect responses, assign targeted practice and retest. Manager follow-up: agree on a measurable 30-day goal and review date.
+Evaluation: collect anonymous feedback, paired pre/post scores, completion and pass rates; use manager observation to assess transfer. Dashboard is synthetic; no actual learner outcomes are claimed.
