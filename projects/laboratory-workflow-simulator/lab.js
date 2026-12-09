@@ -1,0 +1,9 @@
+const cases=[
+{title:'Collection',scenario:'The specimen label does not match the synthetic requisition.',options:['Relabel from memory','Stop and follow identification discrepancy policy','Process anyway'],correct:1,feedback:'Resolve identity discrepancies using local policy before processing.'},
+{title:'Accessioning',scenario:'A correctly labeled specimen arrives with a matching order.',options:['Record receipt and verify acceptance criteria','Discard it','Skip accessioning'],correct:0,feedback:'Document receipt and verify order and specimen requirements.'},
+{title:'Rejection',scenario:'A specimen fails the validated acceptance criteria.',options:['Hide the issue','Release a result','Document and escalate per rejection policy'],correct:2,feedback:'Follow the laboratory rejection and recollection procedure.'},
+{title:'Processing',scenario:'An instrument quality control check fails.',options:['Release results','Hold affected testing and escalate per SOP','Ignore QC'],correct:1,feedback:'Follow the validated QC procedure before releasing affected results.'},
+{title:'Verification',scenario:'A result has an unresolved instrument flag.',options:['Resolve or escalate the flag before release','Delete the flag','Automatically release'],correct:0,feedback:'Authorized staff must resolve flags under local procedures.'},
+{title:'Communication',scenario:'A verified result meets the local critical-result criteria.',options:['Wait until tomorrow','Delete the result','Notify and document per critical-result policy'],correct:2,feedback:'Use the approved communication and documentation procedure.'}];
+function grade(answers){return cases.reduce((n,c,i)=>n+Number(answers[i]===c.correct),0)}
+if(typeof module!=='undefined')module.exports={cases,grade};
