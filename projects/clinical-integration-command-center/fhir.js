@@ -1,0 +1,5 @@
+(function(root){
+function validate(r){const errors=[];if(!r||typeof r!=="object"||Array.isArray(r))return ["Resource must be an object"];if(!["Patient","Observation","ServiceRequest"].includes(r.resourceType))errors.push("Unsupported resource type");if(!/^demo-[0-9]+$/.test(r.id||""))errors.push("Synthetic resource ID required");if(r.resourceType!=="Patient"&&!/^Patient\/demo-[0-9]+$/.test(r.subject?.reference||""))errors.push("Synthetic patient reference required");if(r.resourceType==="Observation"&&(!r.status||!r.code?.text))errors.push("Observation status and code text required");if(r.resourceType==="ServiceRequest"&&(!r.status||!r.intent||!r.code?.text))errors.push("Request status, intent and code text required");return errors}
+function route(r){const errors=validate(r);return {errors,status:errors.length?"Rejected":"Accepted",destination:errors.length?"None":r.resourceType==="ServiceRequest"?"RadNet simulation":"Clinical record simulation"}}
+const api={validate,route};if(typeof module!=="undefined")module.exports=api;else root.FhirLab=api;
+})(typeof globalThis!=="undefined"?globalThis:this);
