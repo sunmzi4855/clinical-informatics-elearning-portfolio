@@ -1,0 +1,1 @@
+const a=require('node:assert/strict'),{modules,score,validate}=require('./engine');a.equal(score({}),0);a.equal(score(modules.map(m=>m.correct)),6);a.deepEqual(validate({identity:true,role:true,review:true}),[]);a.deepEqual(validate({}),['identity','role','review']);
