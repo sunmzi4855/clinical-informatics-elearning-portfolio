@@ -1,0 +1,13 @@
+const assert=require("node:assert/strict");const {process,validate}=require("./engine");
+const msg=(type="ADT",id="M1",pid="DEMO-001",extra="")=>["MSH|^~\\&|A|B|C|D|20261210||"+type+"^A01|"+id+"|T|2.5","PID|||"+pid,extra].join("\n");
+assert.equal(process(msg()).status,"Delivered");
+assert.equal(process(msg("ORM","M2","DEMO-001","OBR|1|||ORDER")).destination,"PathNet");
+assert.equal(process(msg("ORM")).status,"Rejected");
+assert.equal(process(msg("ORU","M3","DEMO-001","OBX|1|ST|OBS||EXAMPLE")).status,"Delivered");
+assert.equal(process(msg("ORU")).status,"Rejected");
+assert.equal(process(msg("ADT","M4","REAL")).status,"Rejected");
+assert.equal(process(msg("XYZ")).status,"Rejected");
+assert.equal(process(msg("ADT","")).status,"Rejected");
+assert.equal(process(msg(),[process(msg())]).status,"Rejected");
+assert.equal(process(msg(),[{id:"M1",status:"Rejected"}]).status,"Delivered");
+assert.ok(validate("bad").errors.length);console.log("11 checks passed");
