@@ -1,0 +1,2 @@
+# PowerChart-inspired Shift Handoff Academy
+Independent synthetic training prototype, not affiliated with Oracle Health. Open index.html locally with engine.js in the same folder. No dependencies, accounts, or paid services. Run `node engine.test.js` for logic assertions. Learners validate a mock handoff configuration and complete six scenarios; five correct answers pass. No patient data, persistence, LMS integration or actual vendor build. Browser and assistive technology testing remain manual.
