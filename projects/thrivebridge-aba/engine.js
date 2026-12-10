@@ -1,0 +1,1 @@
+function summarize(s){const total=s.independent+s.supported+s.declined+s.noResponse;return {total,percent:total?Math.round(100*s.independent/total):null}}function valid(s){return ['independent','supported','declined','noResponse'].every(k=>Number.isInteger(s[k])&&s[k]>=0)}if(typeof module!=='undefined')module.exports={summarize,valid};
