@@ -1,0 +1,4 @@
+# ThriveBridge Voice
+Open voice.html alongside voice.js. Standalone AAC-inspired communication practice with ten default phrases, custom phrase addition, duplicate/length limits, standard/large cards, message composition, undo/clear and optional browser speech with stop control. No automatic speech, no stored data, no authentication, no clinical recommendations. Respect refusal and assent; individualized AAC requires collaboration with the communicator and qualified professionals. Browser speech may use remote services; fictional text only. No paid dependencies.
+
+Run node voice.test.js (11 assertions). Manual UAT: keyboard navigation, large cards on narrow screen, add duplicate/blank phrase, compose and undo, clear, speech and stop on supported browser, unsupported speech fallback, restore vocabulary. Screen reader, device compatibility, security and clinical usability require further validation.
