@@ -1,0 +1,2 @@
+# Learning Academy
+Five independent pathways, three self-attested activities and one knowledge check per pathway. Completion requires all activities and a correct answer. Local browser storage only; no real enrollment, clinical data, authentication or vendor credentials. Run `node portfolio/academy-engine.test.js` from repository root. Browser and assistive technology validation remain separate tasks.
