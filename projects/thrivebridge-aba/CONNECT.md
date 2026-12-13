@@ -1,0 +1,2 @@
+# ThriveBridge Connect
+Local media readiness prototype. Open connect.html on HTTPS or localhost. Explicitly enable media in an empty room; mute, disable video, or stop. Preview is muted locally. No recording or remote transmission implemented. No real patient data. Remote calls require authenticated signaling, peer connections, ICE/STUN/TURN, access controls and security review. Run `node --test connect.test.js`. Mock tests do not validate hardware, browser accessibility or security.
