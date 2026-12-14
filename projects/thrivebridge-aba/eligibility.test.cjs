@@ -1,0 +1,16 @@
+const assert=require('node:assert/strict');
+const {nextMonthly,classify271,runDue}=require('./eligibility.js');
+assert.equal(nextMonthly('2026-01-31'),'2026-02-28');
+assert.equal(nextMonthly('2028-01-31'),'2028-02-29');
+assert.throws(()=>nextMonthly('2026-02-30'));
+assert.equal(classify271('EB*1~'),'Simulated active');
+assert.equal(classify271('EB*6~'),'Staff review: inactive');
+assert.equal(classify271('EB*1~AAA*Y~'),'Staff review: rejected');
+assert.equal(classify271('EB*1~EB*6~'),'Staff review: ambiguous or missing');
+const rows=[{id:'A',due:'2026-12-01',authorization:'Pending'},{id:'B',due:'2027-01-01'}];
+const out=runDue(rows,'2026-12-14',{A:'EB*1~'});
+assert.equal(out[0].authorization,'Pending');
+assert.equal(out[0].due,'2027-01-14');
+assert.deepEqual(out[1],rows[1]);
+assert.deepEqual(runDue(out,'2026-12-14',{}),out);
+console.log('Eligibility assertions passed');
