@@ -1,0 +1,8 @@
+# Laboratory Amendment Studio
+Independent Beaker-inspired educational prototype, not actual Epic configuration or clinical policy. Synthetic cases only; no PHI. Open index.html in a browser; no dependencies. Run node engine.test.js.
+## Design and build
+Audience: lab staff and application analysts. 10-minute storyboard: explain version preservation; configure fictional notification rule; practice three cases; review feedback and print job aid. Rule inputs: case notification flag, global notification toggle, reason, review and notification attestations. Output: missing gates or two-version report history. No actual report content, authentication, notification delivery or persistent audit log. Attestations are simulated, not proof of review.
+## UAT
+1. LAB-101 with reason and review: release under default policy. 2. LAB-102 without notification: blocked; add notification: release. 3. Enable global policy and test LAB-101 after reset: blocked without notification. 4. Blank reason or missing review: blocked. 5. Verify original and amended versions displayed; revisit case and verify history retained. 6. Repeat release: blocked. 7. Reset clears session. 8. Verify keyboard operation, zoom, mobile layout and screen reader status announcements.
+## Evaluation
+Completion target 3/3 successful cases; release attempts show remediation needs, not a validated clinical competency credential. Facilitator reviews reasoning and repeats missed cases. Pilot with SMEs before use; compare pre/post scenario accuracy and 30-day observed workflow adherence if deployed in a real training program. No outcomes claimed. Accessibility and browser UAT require manual verification. No vendor assets or paid services.
