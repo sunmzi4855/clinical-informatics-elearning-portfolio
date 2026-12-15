@@ -1,0 +1,2 @@
+# Inpatient Transfer Order Review Studio
+Independent Epic-inspired educational simulation. Open index.html locally or via GitHub Pages. No dependencies or real patient data. Configure the receiving-owner rule, review three fictional orders, validate and complete the competency check. Run `node engine.test.js` for eight assertions. See DESIGN.md. No actual vendor build or clinical guidance.
