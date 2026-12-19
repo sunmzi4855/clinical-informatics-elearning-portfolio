@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Hospital Billing &amp; Claims Analyst Simulator — Sunmy Joseph</title>
+<meta name="description" content="Interactive hospital billing application analysis, claims workflow, edit configuration, denial correction and UAT sandbox using fictional records.">
+<link rel="stylesheet" href="styles.css">
+<script src="engine.js" defer></script><script src="app.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#workspace">Skip to workspace</a>
+<header class="topbar"><div class="brand"><span class="mark" aria-hidden="true">HB</span><div><strong>Revenue Cycle Lab</strong><small>Sunmy Joseph · CPHIMS, PMP</small></div></div><div class="top-actions"><span class="simulation"><i></i> Synthetic environment</span><a href="../../index.html">Portfolio ↗</a></div></header>
+<main id="workspace">
+<div class="intro"><div><h1>Hospital Billing &amp; Claims Analyst Simulator</h1><p>Investigate workqueue exceptions, configure billing edits, validate corrections and test releases.</p></div><button id="reset" class="secondary">Reset demo</button></div>
+<div id="metrics" class="metrics" aria-label="Claim metrics"></div>
+<div class="nav" role="navigation" aria-label="Workspace sections">
+<button class="tab" data-tab="queue" aria-current="page">Claims workqueue</button><button class="tab" data-tab="config">Rule configuration</button><button class="tab" data-tab="uat">UAT lab</button><button class="tab" data-tab="audit">Audit log</button>
+</div>
+<div id="view"></div>
+<p class="disclaimer">Independent professional portfolio simulation. All records, payers, codes and outcomes are fictional. No connection to Epic, any hospital, payer, clearinghouse or production system. This is not vendor training, billing policy or certification. No external transmissions occur.</p>
+</main><div id="toast" role="status" aria-live="polite"></div>
+</body></html>
