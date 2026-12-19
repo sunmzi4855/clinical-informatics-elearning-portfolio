@@ -1,0 +1,2 @@
+function validate(c,a,rule){const e=[];if(!['route','resolve'].includes(a.action))e.push('Select disposition');if(c.pending&&a.action==='resolve')e.push('Pending verification blocks resolution');if(a.action==='route'&&!a.owner.trim())e.push('Assign receiving team');if(rule&&a.action==='route'&&!a.note.trim())e.push('Document handoff reason');return e;}
+if(typeof module!=='undefined')module.exports=validate;
