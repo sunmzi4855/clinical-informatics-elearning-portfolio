@@ -5,6 +5,7 @@ Clinical Informatics | Instructional Design | EHR Application Build & Training
 [Portfolio website (requires Pages activation)](https://sunmzi4855.github.io/clinical-informatics-elearning-portfolio/)
 
 ## Projects
+- [Hospital Billing & Claims Analyst Simulator](projects/hospital-billing-claims-analyst/README.md) — 12 synthetic hospital claims, billing edit configuration, charge reconciliation, denial and rejection follow-up, simulated payer responses, nine UAT cases, release safeguards and audit export.
 - [Ambulatory EHR Learning Academy](STORYBOARD.md) — Six interactive ambulatory workflow scenarios covering chart navigation, rooming, documentation, orders, results and inbox.
 - [Laboratory Workflow Simulator](projects/laboratory-workflow-simulator/README.md) — Specimen collection, accessioning, rejection, processing and result communication.
 - [Revenue Cycle Competency Academy](projects/revenue-cycle-competency-academy/README.md) — Scenario-based education for patient access, financial clearance, coding and revenue integrity.
