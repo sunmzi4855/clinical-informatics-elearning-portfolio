@@ -1,0 +1,7 @@
+const {test}=require('node:test');const assert=require('node:assert/strict');const lab=require('./engine.js');
+test('baseline passes every UAT scenario',()=>assert.equal(lab.uat().filter(x=>x.pass).length,10));
+test('unsafe rule changes are rejected by validation and UAT',()=>{let r=lab.copy(lab.defaults);r.requireAuth=false;assert.equal(lab.validateRules(r),false);assert.ok(lab.uat(r).some(x=>!x.pass))});
+test('complete referral lifecycle and original unchanged',()=>{let x=lab.seed()[6];let y=lab.transition(x,'review');assert.equal(y.status,'Documentation hold');y=lab.transition(y,'docs');assert.equal(y.status,'Authorization hold');y=lab.transition(y,'authorize');y=lab.transition(y,'schedule');y=lab.transition(y,'complete');y=lab.transition(y,'close');assert.equal(y.loopClosed,true);assert.equal(x.status,'New');assert.throws(()=>lab.transition(y,'review'))});
+test('route edits are reflected in intake queues',()=>{let r=lab.copy(lab.defaults);r.routes.Cardiology='Central intake';assert.equal(lab.queue(lab.seed()[0],r),'Central intake')});
+test('missing route blocks release',()=>{let r=lab.copy(lab.defaults);r.routes.Neurology='';assert.equal(lab.validateRules(r),false);assert.ok(lab.uat(r).some(x=>!x.pass))});
+test('denied auth blocks schedule and completed remains immutable intake',()=>{let x=lab.transition(lab.seed()[7],'review');assert.equal(x.status,'Authorization hold');assert.throws(()=>lab.transition(x,'schedule'));assert.throws(()=>lab.transition(lab.seed()[5],'docs'))});
