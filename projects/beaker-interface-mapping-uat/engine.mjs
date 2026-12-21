@@ -1,0 +1,2 @@
+export const cases=[{id:"M01",code:"EXT-A",unit:"U1",expected:"LOCAL-A",expectedUnit:"U1"},{id:"M02",code:"EXT-B",unit:"U2",expected:"LOCAL-B",expectedUnit:"U2"},{id:"M03",code:"EXT-C",unit:"U3",expected:"LOCAL-C",expectedUnit:"U3"}];
+export function validate(c,m){const e=[];if(m.code!==c.expected)e.push("Local code mismatch");if(m.unit!==c.expectedUnit)e.push("Unit mismatch");if(!m.review)e.push("Independent review required");if(m.duplicate)e.push("Duplicate active mapping");return e;}
