@@ -1,0 +1,24 @@
+const assert = require('node:assert/strict');
+const {validRoom,validate,matches,HANDSHAKE_MS} = require('./peer-exchange.js');
+const now=Date.now(), sdp='v=0\r\nm=video 9 UDP/TLS/RTP/SAVPF 96\r\n';
+const offer={v:1,type:'offer',role:'caregiver',from:'client-0001',to:'client-0002',session:'session-1234',sent:now,description:{type:'offer',sdp}};
+let count=0;
+function test(fn){fn();count++}
+test(()=>assert.equal(validRoom('demo-video'),true));
+test(()=>assert.equal(validRoom('patient name'),false));
+test(()=>assert.equal(validate(offer,now),true));
+test(()=>assert.equal(validate({...offer,role:'clinician'},now),false));
+test(()=>assert.equal(validate({...offer,to:offer.from},now),false));
+test(()=>assert.equal(validate({...offer,sent:now-HANDSHAKE_MS-1},now),false));
+test(()=>assert.equal(validate({...offer,description:{type:'answer',sdp}},now),false));
+test(()=>assert.equal(validate({...offer,description:{type:'offer',sdp:sdp+'m=audio 9 UDP/TLS/RTP/SAVPF 96\r\n'}},now),false));
+test(()=>assert.equal(matches(offer,{id:'client-0002',role:'clinician',peer:null},now),true));
+test(()=>assert.equal(matches(offer,{id:'client-0009',role:'clinician',peer:null},now),false));
+test(()=>assert.equal(matches(offer,{id:'client-0002',role:'clinician',peer:'another-1234'},now),false));
+const answer={...offer,type:'answer',role:'clinician',from:offer.to,to:offer.from,description:{type:'answer',sdp}};
+const caller={id:offer.from,role:'caregiver',peer:offer.to,session:offer.session};
+test(()=>assert.equal(matches(answer,caller,now),true));
+test(()=>assert.equal(matches({...answer,session:'invalid-1234'},caller,now),false));
+test(()=>assert.equal(matches({...answer,from:'different-1234'},caller,now),false));
+test(()=>assert.equal(matches({...answer,type:'leave',description:null},caller,now),true));
+console.log(count+' signaling validation tests passed.');
