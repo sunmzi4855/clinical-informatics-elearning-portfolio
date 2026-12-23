@@ -1,0 +1,11 @@
+const assert=require('node:assert/strict');const E=require('./engine.js');
+let s=E.init();assert.equal(s.departments.length,6);assert.equal(E.stats(s).ready,2);assert.equal(E.stats(s).blocked,2);assert.equal(E.stats(s).defects,1);assert.equal(E.stats(s).releaseReady,false);
+assert.equal(E.editDepartment(s,'patient-access',{training:100}),s);assert.equal(E.editDepartment(s,'patient-access',{training:64.5}),s);assert.equal(E.editDepartment(s,'no-such-dept',{uat:true}),s);
+for(const d of s.departments)s=E.editDepartment(s,d.id,{training:d.assigned,workflow:true,uat:true,defects:0,comms:true,support:true});assert.equal(E.stats(s).ready,6);assert.equal(E.stats(s).releaseReady,false);
+s=E.setAction(s,'A-01','Closed');assert.equal(E.stats(s).releaseReady,true);
+s=E.editDepartment(s,'inpatient',{defects:1});assert.equal(E.gate(s.departments.find(d=>d.id==='inpatient')).status,'Blocked');assert.equal(E.stats(s).releaseReady,false);
+assert.equal(E.addAction(s,{dept:'nope',title:'x',owner:'y',priority:'High',due:'2027-01-11'}),s);
+assert.equal(E.addAction(s,{dept:'ambulatory',title:'x',owner:'y',priority:'High',due:'2027-02-30'}),s);
+s=E.addAction(s,{dept:'ambulatory',title:'=1+2',owner:'Champion',priority:'Critical',due:'2027-01-11'});assert.equal(s.actions.length,6);assert.equal(E.stats(s).criticalActions,1);assert.match(E.actionsCsv(s),/"'=1\+2"/);assert.match(E.readinessCsv(s),/Patient Access/);assert.match(E.plan(s),/HOLD/);
+assert.equal(E.setAction(s,'A-99','Closed'),s);assert.equal(E.setAction(s,'A-06','Unknown'),s);assert.equal(E.init().actions.length,5);
+console.log('All readiness, action tracking, release gate, CSV and plan checks passed.');
