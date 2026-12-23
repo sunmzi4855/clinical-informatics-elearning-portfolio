@@ -1,0 +1,4 @@
+# Monthly synthetic eligibility integration
+The existing Run due checks button generates simplified 270/271 examples for due fictional members via ThriveX12.simulate, then passes the responses to runDue. Inactive, rejected or ambiguous results appear in the existing staff exception queue. Authorization is independent and unchanged. A processed row is next due one calendar month after the simulated check date. Repeated checks on the same date skip processed rows.
+This is a manual browser-triggered simulation, not unattended scheduling, compliant EDI, live payer connectivity, payment assurance or authenticated staff access. State resets on reload. No real patient data. Do not use to deny or alter care.
+Run integration tests with node --test monthly-x12.test.cjs. Browser check: choose December 23, 2026, run due checks, expect three checks and two exceptions; run again, expect zero checks. Verify authorization values remain unchanged. No paid dependencies.
