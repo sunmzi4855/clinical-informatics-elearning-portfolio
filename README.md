@@ -5,6 +5,7 @@ Clinical Informatics | Instructional Design | EHR Application Build & Training
 [Portfolio website (requires Pages activation)](https://sunmzi4855.github.io/clinical-informatics-elearning-portfolio/)
 
 ## Projects
+- [Patient Access & Change Readiness Academy](projects/patient-access-change-readiness/README.md) — six synthetic patient access scenarios, role-based decision feedback, first-pass and latest performance, readiness checklist and evidence export.
 - [Epic Referrals Workflow & Build Academy](projects/epic-referrals-academy/README.md) — synthetic referral workqueue, configurable specialty routing and documentation/authorization holds, closed-loop tracking, ten UAT scenarios, release gates, audit export, and competency check.
 - [Hospital Billing & Claims Analyst Simulator](projects/hospital-billing-claims-analyst/README.md) — 12 synthetic hospital claims, billing edit configuration, charge reconciliation, denial and rejection follow-up, simulated payer responses, nine UAT cases, release safeguards and audit export.
 - [Ambulatory EHR Learning Academy](STORYBOARD.md) — Six interactive ambulatory workflow scenarios covering chart navigation, rooming, documentation, orders, results and inbox.

@@ -1,0 +1,13 @@
+const assert=require('node:assert/strict');const {CASES,GATES,initial,record,setGate,metrics}=require('./engine.js');
+let s=initial();assert.equal(metrics(s).ready,false);
+assert.equal(record(s,'unknown',1),s);assert.equal(record(s,'identity',8),s);
+CASES.forEach(c=>{s=record(s,c.id,c.correct)});assert.equal(metrics(s).latest,6);assert.equal(metrics(s).ready,false);
+GATES.forEach(g=>{s=setGate(s,g.id,true)});assert.equal(metrics(s).ready,true);
+s=record(s,'identity',0);assert.equal(metrics(s).latest,5);assert.equal(metrics(s).critical,false);assert.equal(metrics(s).ready,false);
+s=record(s,'identity',1);assert.equal(metrics(s).ready,true);assert.equal(metrics(s).first,6);
+s=record(s,'eligibility',1);assert.equal(metrics(s).latest,5);assert.equal(metrics(s).ready,true);
+s=record(s,'auth',0);assert.equal(metrics(s).latest,4);assert.equal(metrics(s).ready,false);
+s=setGate(s,'support',false);assert.equal(metrics(s).checked,3);
+assert.deepEqual(metrics(initial()),{attempted:0,first:0,latest:0,critical:false,checked:0,ready:false,total:6,gateTotal:4});
+let retry=record(initial(),'identity',0);retry=record(retry,'identity',1);assert.equal(metrics(retry).first,0);assert.equal(metrics(retry).latest,1);
+console.log('All patient access readiness checks passed.');
