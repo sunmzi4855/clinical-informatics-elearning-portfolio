@@ -1,0 +1,12 @@
+const assert=require('node:assert/strict'),A=require('./academy-engine.js'),E=require('./engine.js');
+let s=A.initial();assert.equal(A.SERVICE.length,6);assert.equal(A.questions().length,12);assert.equal(A.INTERVIEW.length,6);
+assert.equal(A.assess(s,'ambulatory',[1,2,3,4,6],''),s);assert.equal(A.assess(s,'unknown',[1,2,3,4,5],''),s);
+s=A.assess(s,'ambulatory',[4,2,2,4,4],'Synthetic rehearsal');assert.deepEqual(A.focus(s.assessments.ambulatory.scores).indices,[1,2]);assert.equal(A.focus([4,4,5,4,5]).needsSupport,false);
+const old=s.gaps.ambulatory;assert.equal(A.updateGap(s,'ambulatory',{...old,status:'Validated',evidence:'  '}),s);assert.equal(A.updateGap(s,'ambulatory',{...old,champion:'Unknown'}),s);
+s=A.updateGap(s,'ambulatory',{...old,status:'Validated',evidence:'SME simulated sign-off'});assert.equal(s.gaps.ambulatory.status,'Validated');
+const q=A.questions()[0];s=A.answer(s,'practice',q.id,(q.correct+1)%3);s=A.answer(s,'practice',q.id,q.correct);assert.deepEqual(A.performance(s,'practice'),{total:12,answered:1,first:0,latest:1,attempts:2});assert.equal(A.answer(s,'practice',q.id,3),s);
+for(const q of A.INTERVIEW)s=A.answer(s,'interview',q.id,q.correct);assert.equal(A.performance(s,'interview').latest,6);
+assert.equal(A.observe(s,'ambulatory',5,100,90),s);s=A.observe(s,'ambulatory',45,63,90);assert.equal(A.analytics(s,'ambulatory',0,0,90).change,20);
+assert.equal(E.stats(E.init()).releaseReady,false);assert.match(A.report(s,E.init()),/SME simulated sign-off/);assert.match(A.report(s,E.init()),/20 percentage points/);
+assert.equal(A.initial().practice[q.id],undefined);assert.equal(A.initial().gaps.ambulatory.status,'Open');
+console.log('Academy checks passed: barrier assessment, validation, champion plan, first-pass/retry scoring, interview, adoption comparison, exports and independent readiness.');
