@@ -2,9 +2,11 @@
 
 Clinical Informatics | Instructional Design | EHR Application Build & Training
 
-[Portfolio website (requires Pages activation)](https://sunmzi4855.github.io/clinical-informatics-elearning-portfolio/)
+[Live portfolio website](https://sunmzi4855.github.io/clinical-informatics-elearning-portfolio/)
 
 ## Projects
+- [Laboratory QC Release Studio](projects/beaker-qc-release-studio/README.md) — fictional QC gates, validation predictions, UAT and competency feedback.
+- [ThriveBridge ABA](projects/thrivebridge-aba/README.md) — synthetic family guidance, eligibility and consent-centered workflow prototypes.
 - [Change Management Academy & Readiness Command Center](projects/ehr-change-management-command-center/README.md) — six-service-line Epic-inspired transition, ADKAR assessment, gap and champion network, Day-in-the-Life practice, interview assessment, independent readiness gates and adoption comparisons.
 - [Patient Access & Change Readiness Academy](projects/patient-access-change-readiness/README.md) — six synthetic patient access scenarios, role-based decision feedback, first-pass and latest performance, readiness checklist and evidence export.
 - [Epic Referrals Workflow & Build Academy](projects/epic-referrals-academy/README.md) — synthetic referral workqueue, configurable specialty routing and documentation/authorization holds, closed-loop tracking, ten UAT scenarios, release gates, audit export, and competency check.
