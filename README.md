@@ -5,6 +5,7 @@ Clinical Informatics | Instructional Design | EHR Application Build & Training
 [Live portfolio website](https://sunmzi4855.github.io/clinical-informatics-elearning-portfolio/)
 
 ## Projects
+- [Nursing Handoff & Documentation Academy](https://sunmzi4855.github.io/clinical-informatics-elearning-portfolio/projects/powerchart-nursing-handoff-academy/index.html) — PowerChart-inspired independent simulation with six learning cases, configurable readiness gates, UAT and exportable evidence. [Source](https://github.com/sunmzi4855/clinical-informatics-elearning-portfolio/tree/main/projects/powerchart-nursing-handoff-academy).
 - [Laboratory QC Release Studio](projects/beaker-qc-release-studio/README.md) — fictional QC gates, validation predictions, UAT and competency feedback.
 - [ThriveBridge ABA](projects/thrivebridge-aba/README.md) — synthetic family guidance, eligibility and consent-centered workflow prototypes.
 - [Change Management Academy & Readiness Command Center](projects/ehr-change-management-command-center/README.md) — six-service-line Epic-inspired transition, ADKAR assessment, gap and champion network, Day-in-the-Life practice, interview assessment, independent readiness gates and adoption comparisons.
